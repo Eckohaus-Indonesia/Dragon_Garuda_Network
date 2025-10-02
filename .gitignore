@@ -1,0 +1,53 @@
+# Node / Frontend (if you add Next.js or React)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python / Backend (if you add FastAPI or Flask)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pkl
+*.egg-info/
+.env
+.venv/
+venv/
+ENV/
+
+# Compiled / binaries
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+*.class
+
+# Data / local test files
+*.sqlite3
+*.db
+*.log
+*.csv
+*.bak
+.DS_Store
+
+# Coverage / testing
+.coverage
+coverage.xml
+htmlcov/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+
+# GitHub Actions artifacts
+*.log
+*.tmp
+
+# Docs build artifacts
+_site/
+docs/_build/
