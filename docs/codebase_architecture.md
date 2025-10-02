@@ -8,18 +8,34 @@ It is a development-focused guide, not part of the public-facing pitch.
 ## Repository Tree
 ```
 Dragon_Garuda_Network/
-├── README.md               # High-level project overview (partners, pitch-friendly)
+├── README.md
+├── LICENSE
+├── .gitignore
+│
 ├── docs/
-│   ├── architecture.md     # CDN + API layers (China ↔ Indonesia)
+│   ├── architecture.md          # CDN + API layers (overview both sides)
 │   ├── cost_time_matrix.md
 │   ├── partner_pitch.md
-│   └── codebase_architecture.md  # Repo tree & dev notes (internal reference)
-├── mock_api/
-│   ├── itineraries.json
-│   ├── availability.json
-│   └── booking_mock.json
-└── .github/workflows/
-    └── update_mock.yml
+│   └── codebase_architecture.md # Dev notes, repo tree, roadmap
+│
+├── china/                       # China-facing flow (for Indonesian parks)
+│   ├── mock_api/
+│   │   ├── itineraries.json     # National Park itineraries (CN audience)
+│   │   ├── availability.json    # Mock park availability for CN users
+│   │   └── booking_mock.json    # Mock booking responses (CN to ID)
+│   └── workflows/
+│       └── update_mock.yml      # Update itineraries/availability for China users
+│
+├── indonesia/                   # Indonesia-facing flow (for Wanda parks)
+│   ├── mock_api/
+│   │   ├── itineraries.json     # Wanda itineraries (ID audience)
+│   │   ├── availability.json    # Mock Wanda availability for ID users
+│   │   └── booking_mock.json    # Mock booking responses (ID to CN)
+│   └── workflows/
+│       └── update_mock.yml      # Update itineraries/availability for Indonesia users
+│
+└── shared/                      # Shared neutral components
+    └── api_spec.md              # Unified API contract: /itinerary, /availability, /book, /order
 ```
 ---
 
