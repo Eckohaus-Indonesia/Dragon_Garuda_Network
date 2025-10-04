@@ -36,7 +36,7 @@ Dragon_Garuda_Network/
 │       └── update_mock.yml
 │
 └── shared/                    # Shared neutral components
-└── api_spec.md             # Unified API contract: /itinerary, /availability, /book, /order
+└── api_spec.md                # Unified API contract: /itinerary, /availability, /book, /order
 ```
 ---
 
