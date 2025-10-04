@@ -1,4 +1,4 @@
-# Contributing – Dragon & Garuda Network
+# Contributing – Dragon & Garuda Network 
 
 This repository is built as a **framework** for cross-border API + CDN integration.  
 The goal is to keep the structure clear so that contributors in different regions can plug in their local expertise.
