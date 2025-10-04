@@ -64,4 +64,9 @@ See [`docs/apac_expansion.md`](docs/apac_expansion.md) for details.
 - Continue building prototype with GitHub origins + dual CDNs.  
 - Identify and engage technical contacts at Wanda Group and Indonesian National Parks.  
 - Transition APIs from **mock → OTA → direct partner**.  
-- Prepare partner pitch materials.  
+- Prepare partner pitch materials.
+
+---
+
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding regional flows or documentation.
