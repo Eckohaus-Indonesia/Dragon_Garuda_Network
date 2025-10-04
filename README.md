@@ -1,7 +1,9 @@
-# Dragon & Garuda Network  
-*Bridging Tourism & Consumer Flows between China and Indonesia*
+# Dragon & Garuda Network
+
+Cross-border API + CDN framework to improve digital access for ticketing and itineraries between **China ↔ Indonesia**.
 
 ---
+
 
 ## Overview  
 The Dragon & Garuda Network is a **two-way consumer bridge** between **China and Indonesia**, starting with **tourism ticketing and itineraries**:  
@@ -13,6 +15,27 @@ It uses **CDN-first architecture**:
 - **Telkomsigma/CDNetworks/Cloudflare** for Indonesian delivery.  
 - Neutral origins (GitHub Pages, later Jakarta & China buckets).  
 - Payment integration: **Alipay/WeChat Pay** (CN) ↔ **OVO/DANA/GoPay/Midtrans** (ID).
+
+---
+
+## Current Focus
+- Wanda Theme Parks (China) ⇄ Indonesian National Parks
+- Prototype: mock APIs (`/itinerary`, `/availability`, `/book`, `/order`)
+- Tech stack: Aliyun CDN (China) + Indonesian CDN providers (Telkomsigma, Digiserve, CDNetworks)
+
+---
+
+## Development Stages
+1. **Prototype** – Mock APIs + sandbox payments (Midtrans/WeChat).
+2. **Pilot** – OTA integrations (Trip.com, Traveloka).
+3. **Scale-up** – Direct partner APIs, localized payments.
+4. **Mature ops** – Cancel/refund endpoints, analytics, dashboards.
+
+---
+
+## Future Scope
+The same methodology can expand across APAC (Korea, Japan, Taiwan, Singapore, Hong Kong, Australia/NZ).  
+See [`docs/apac_expansion.md`](docs/apac_expansion.md) for details.
 
 ---
 
