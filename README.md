@@ -2,6 +2,10 @@
 
 A cross-border **API + CDN framework** to improve digital access for ticketing and itineraries between **China ↔ Indonesia**.
 
+[![Documentation](https://img.shields.io/badge/docs-comprehensive-blue)](docs/INDEX.md)
+[![API Version](https://img.shields.io/badge/API-v1-green)](shared/api_spec.md)
+[![Stage](https://img.shields.io/badge/stage-prototype-yellow)](docs/roadmap.md)
+
 ## Table of Contents
 - [Overview](#overview)
 - [Current Focus](#current-focus)
@@ -81,6 +85,8 @@ See [`docs/apac_expansion.md`](docs/apac_expansion.md) for details.
 ---
 
 ## Documentation
+
+📖 **[Complete Documentation Index](docs/INDEX.md)** – Comprehensive guide to all documentation
 
 Comprehensive technical documentation is available in the [`docs/`](docs/) directory:
 
