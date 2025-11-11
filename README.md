@@ -2,6 +2,18 @@
 
 A cross-border **API + CDN framework** to improve digital access for ticketing and itineraries between **China ↔ Indonesia**.
 
+## Table of Contents
+- [Overview](#overview)
+- [Current Focus](#current-focus)
+- [Development Stages](#development-stages)
+- [Cost/Time Matrix](#costtime-matrix)
+- [Key Insights](#key-insights)
+- [Documentation](#documentation)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Next Steps](#next-steps)
+- [Contributing](#contributing)
+
 ---
 
 ## Overview  
@@ -65,6 +77,64 @@ See [`docs/apac_expansion.md`](docs/apac_expansion.md) for details.
 - Identify and engage technical contacts at Wanda Group and Indonesian National Parks.  
 - Transition APIs from **mock → OTA → direct partner**.  
 - Prepare partner pitch materials.
+
+---
+
+## Documentation
+
+Comprehensive technical documentation is available in the [`docs/`](docs/) directory:
+
+### Core Documentation
+- **[API Specification](shared/api_spec.md)** – Unified API contract for all endpoints
+- **[Architecture Guide](docs/architecture.md)** – CDN + API layer design and authentication flows
+- **[Codebase Architecture](docs/codebase_architecture.md)** – Repository structure and development guide
+- **[Roadmap](docs/roadmap.md)** – Staged development path from prototype to production
+
+### Strategic Planning
+- **[APAC Expansion](docs/apac_expansion.md)** – Future scope for regional expansion
+- **[Partner Pitch Deck](docs/partner_pitch_deck.md)** – Presentation materials for partner engagement
+- **[Commit Style Guide](docs/commit_style.md)** – Contribution conventions
+
+### Quick Links
+- API endpoints: `/itinerary`, `/availability`, `/book`, `/order`
+- Supported regions: China (CN) ↔ Indonesia (ID)
+- Payment providers: Alipay/WeChat Pay ↔ OVO/DANA/GoPay/Midtrans
+
+---
+
+## Repository Structure
+
+```
+Dragon_Garuda_Network/
+├── README.md                    # This file - project overview
+├── CONTRIBUTING.md              # Contribution guidelines
+├── LICENSE                      # Project license
+├── docs/                        # Technical documentation
+│   ├── architecture.md          # System architecture
+│   ├── codebase_architecture.md # Development guide
+│   ├── roadmap.md              # Development roadmap
+│   ├── apac_expansion.md       # Regional expansion plans
+│   ├── partner_pitch_deck.md   # Partner materials
+│   └── commit_style.md         # Git conventions
+└── shared/                      # Shared specifications
+    └── api_spec.md             # Unified API contract
+```
+
+---
+
+## Getting Started
+
+### For Developers
+1. Review the [API Specification](shared/api_spec.md) to understand the unified API contract
+2. Read the [Codebase Architecture](docs/codebase_architecture.md) for repository organization
+3. Check the [Roadmap](docs/roadmap.md) for current development stage
+4. Follow the [Commit Style Guide](docs/commit_style.md) when contributing
+
+### For Partners
+1. Start with the [Partner Pitch Deck](docs/partner_pitch_deck.md) for an overview
+2. Review the [Architecture Guide](docs/architecture.md) for technical integration details
+3. See the [Cost/Time Matrix](#costtime-matrix) above for implementation estimates
+4. Contact us to discuss pilot integration opportunities
 
 ---
 
