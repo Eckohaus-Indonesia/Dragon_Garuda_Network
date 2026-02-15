@@ -1,0 +1,583 @@
+openapi: 3.0.3
+info:
+  title: Dragon & Garuda Network API
+  description: |
+    Cross-border API framework for tourism ticketing and itineraries between China and Indonesia.
+    
+    This API enables:
+    - Browsing available itineraries (theme parks, national parks, bundled travel)
+    - Checking real-time availability
+    - Creating bookings with localized payments
+    - Managing orders and retrievations
+    
+    **Current Stage:** Prototype (Mock APIs)
+    
+    For detailed documentation, see [API Specification](api_spec.md)
+  version: 1.0.0
+  contact:
+    name: Dragon & Garuda Network Team
+    url: https://github.com/Eckohaus-Indonesia/Dragon_Garuda_Network
+  license:
+    name: MIT
+    url: https://github.com/Eckohaus-Indonesia/Dragon_Garuda_Network/blob/main/LICENSE
+
+servers:
+  - url: https://api.dragongaruda.network/v1
+    description: Production API (future)
+  - url: https://staging.api.dragongaruda.network/v1
+    description: Staging API (future)
+  - url: http://localhost:3000/v1
+    description: Local development
+
+tags:
+  - name: Itineraries
+    description: Browse available itineraries and attractions
+  - name: Availability
+    description: Check real-time availability
+  - name: Bookings
+    description: Create and manage bookings
+  - name: Orders
+    description: Retrieve order status and tickets
+
+paths:
+  /itinerary:
+    get:
+      summary: List available itineraries
+      description: Returns a list of available itineraries for parks, theme parks, or bundled travel options
+      operationId: getItineraries
+      tags:
+        - Itineraries
+      parameters:
+        - name: location
+          in: query
+          description: Filter by location
+          required: false
+          schema:
+            type: string
+            example: Shanghai
+        - name: category
+          in: query
+          description: Filter by category
+          required: false
+          schema:
+            type: string
+            enum: [theme_park, national_park, city_tour, adventure]
+        - name: min_price
+          in: query
+          description: Minimum price filter
+          required: false
+          schema:
+            type: number
+            minimum: 0
+        - name: max_price
+          in: query
+          description: Maximum price filter
+          required: false
+          schema:
+            type: number
+            minimum: 0
+        - name: currency
+          in: query
+          description: Currency code for price filter
+          required: false
+          schema:
+            type: string
+            enum: [CNY, IDR, USD]
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Itinerary'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /availability:
+    get:
+      summary: Check availability
+      description: Checks availability of a specific itinerary on a given date
+      operationId: checkAvailability
+      tags:
+        - Availability
+      parameters:
+        - name: id
+          in: query
+          description: Itinerary ID
+          required: true
+          schema:
+            type: string
+            example: WNDA-001
+        - name: date
+          in: query
+          description: Desired date in ISO 8601 format
+          required: true
+          schema:
+            type: string
+            format: date
+            example: '2025-06-15'
+        - name: tickets
+          in: query
+          description: Number of tickets to check
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10
+            default: 1
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Availability'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Itinerary not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /book:
+    post:
+      summary: Create a booking
+      description: Creates a new booking for the specified itinerary
+      operationId: createBooking
+      tags:
+        - Bookings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingRequest'
+      responses:
+        '201':
+          description: Booking created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict - insufficient capacity or duplicate booking
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Payment provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /order:
+    get:
+      summary: Get order status
+      description: Retrieves the status of an existing booking
+      operationId: getOrder
+      tags:
+        - Orders
+      parameters:
+        - name: booking_id
+          in: query
+          description: Booking identifier
+          required: true
+          schema:
+            type: string
+            example: BK-789123
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: Booking not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Unauthorized access
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Itinerary:
+      type: object
+      required:
+        - id
+        - title
+        - location
+        - category
+        - price
+      properties:
+        id:
+          type: string
+          description: Unique itinerary identifier
+          example: WNDA-001
+        title:
+          type: string
+          description: Itinerary title
+          example: Wanda Park – Shanghai (Day Ticket)
+        description:
+          type: string
+          description: Detailed description
+          example: Full day access to Wanda Theme Park in Shanghai with all attractions
+        location:
+          type: string
+          description: Location name
+          example: Shanghai, China
+        category:
+          type: string
+          enum: [theme_park, national_park, city_tour, adventure]
+          description: Itinerary category
+        price:
+          $ref: '#/components/schemas/Price'
+        validity:
+          type: string
+          description: Validity period
+          example: 2025-01-01 to 2025-12-31
+        capacity:
+          type: string
+          enum: [limited, unlimited]
+          description: Capacity type
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: Array of image URLs
+        highlights:
+          type: array
+          items:
+            type: string
+          description: Key highlights and features
+
+    Price:
+      type: object
+      required:
+        - currency
+        - amount
+      properties:
+        currency:
+          type: string
+          enum: [CNY, IDR, USD]
+          description: ISO 4217 currency code
+          example: CNY
+        amount:
+          type: number
+          format: float
+          description: Price amount
+          example: 320
+        formatted:
+          type: string
+          description: Formatted price string
+          example: ¥320
+
+    Availability:
+      type: object
+      required:
+        - id
+        - date
+        - available
+        - price
+      properties:
+        id:
+          type: string
+          description: Itinerary ID
+          example: IDNP-101
+        date:
+          type: string
+          format: date
+          description: Requested date
+          example: '2025-05-10'
+        available:
+          type: boolean
+          description: Whether tickets are available
+          example: true
+        remaining:
+          type: integer
+          description: Number of tickets remaining
+          example: 42
+        currency:
+          type: string
+          enum: [CNY, IDR, USD]
+          example: IDR
+        price:
+          type: number
+          format: float
+          example: 500000
+        formatted_price:
+          type: string
+          example: Rp 500,000
+        booking_deadline:
+          type: string
+          format: date-time
+          description: Deadline for booking
+        cancellation_policy:
+          type: string
+          description: Cancellation policy description
+        message:
+          type: string
+          description: Additional message (when not available)
+        alternative_dates:
+          type: array
+          items:
+            type: string
+            format: date
+          description: Suggested alternative dates (when not available)
+
+    BookingRequest:
+      type: object
+      required:
+        - id
+        - date
+        - name
+        - email
+        - tickets
+        - payment_method
+      properties:
+        id:
+          type: string
+          description: Itinerary ID
+          example: WNDA-001
+        date:
+          type: string
+          format: date
+          description: Visit date
+          example: '2025-06-15'
+        name:
+          type: string
+          description: Customer name
+          example: Alice Tan
+        email:
+          type: string
+          format: email
+          description: Customer email
+          example: alice.tan@example.com
+        phone:
+          type: string
+          description: Contact phone number
+          example: '+86-138-0000-0000'
+        tickets:
+          type: integer
+          minimum: 1
+          maximum: 10
+          description: Number of tickets
+          example: 2
+        payment_method:
+          type: string
+          enum: [WeChatPay, Alipay, OVO, DANA, GoPay, Midtrans]
+          description: Payment method
+          example: WeChatPay
+        special_requests:
+          type: string
+          description: Special requirements or notes
+
+    BookingResponse:
+      type: object
+      required:
+        - booking_id
+        - status
+        - amount
+        - currency
+      properties:
+        booking_id:
+          type: string
+          description: Unique booking identifier
+          example: BK-789123
+        status:
+          type: string
+          enum: [pending_payment, confirmed, cancelled, expired, refunded]
+          description: Booking status
+          example: pending_payment
+        amount:
+          type: number
+          format: float
+          description: Total amount
+          example: 640
+        currency:
+          type: string
+          enum: [CNY, IDR, USD]
+          example: CNY
+        formatted_amount:
+          type: string
+          example: ¥640
+        payment_url:
+          type: string
+          format: uri
+          description: URL to complete payment
+        qr_code_url:
+          type: string
+          format: uri
+          description: Payment QR code URL
+        expires_at:
+          type: string
+          format: date-time
+          description: Payment expiration time
+        created_at:
+          type: string
+          format: date-time
+          description: Booking creation time
+        itinerary:
+          type: object
+          properties:
+            id:
+              type: string
+            title:
+              type: string
+            date:
+              type: string
+              format: date
+
+    Order:
+      type: object
+      required:
+        - booking_id
+        - status
+        - amount
+        - currency
+      properties:
+        booking_id:
+          type: string
+          example: BK-789123
+        status:
+          type: string
+          enum: [pending_payment, confirmed, cancelled, expired, refunded]
+          example: confirmed
+        amount:
+          type: number
+          format: float
+          example: 640
+        currency:
+          type: string
+          example: CNY
+        formatted_amount:
+          type: string
+          example: ¥640
+        payment_status:
+          type: string
+          enum: [pending, paid, failed, refunded]
+          example: paid
+        payment_method:
+          type: string
+          example: WeChatPay
+        payment_date:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        confirmed_at:
+          type: string
+          format: date-time
+        customer:
+          type: object
+          properties:
+            name:
+              type: string
+            email:
+              type: string
+              format: email
+            phone:
+              type: string
+        itinerary:
+          type: object
+          properties:
+            id:
+              type: string
+            title:
+              type: string
+            date:
+              type: string
+              format: date
+            location:
+              type: string
+        tickets:
+          type: integer
+        qr_code_url:
+          type: string
+          format: uri
+        ticket_urls:
+          type: array
+          items:
+            type: string
+            format: uri
+        cancellation_policy:
+          type: string
+        can_cancel:
+          type: boolean
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              description: Machine-readable error code
+              example: INVALID_FIELD_FORMAT
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid field format
+            details:
+              type: string
+              description: Additional error details
+            timestamp:
+              type: string
+              format: date-time
+              description: Error timestamp
+            request_id:
+              type: string
+              description: Unique request identifier for debugging
+            field_errors:
+              type: array
+              items:
+                type: object
+                properties:
+                  field:
+                    type: string
+                  message:
+                    type: string
+
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API key for authentication (Production only)
+
+security:
+  - ApiKey: []
